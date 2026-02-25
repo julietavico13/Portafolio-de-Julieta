@@ -1,5 +1,12 @@
 <script lang="ts" setup>
-const botones = Array.from({ length: 6 }, (_, index) => `Proyecto ${index + 1}`)
+const botones = [
+  { texto: "Sobre mí", clase: "postit-1" },
+  { texto: "Proyecto 1", clase: "postit-2" },
+  { texto: "Proyecto 2", clase: "postit-3" },
+  { texto: "Proyecto 3", clase: "postit-4" },
+  { texto: "Proyecto 4", clase: "postit-5" },
+  { texto: "Proyecto 5", clase: "postit-6" },
+]
 </script>
 
 <template>
@@ -9,22 +16,26 @@ const botones = Array.from({ length: 6 }, (_, index) => `Proyecto ${index + 1}`)
         <span class="title-top">Portfolio de</span>
         <span class="title-bottom">Julieta Vico</span>
       </h1>
-      <nav class="acciones" aria-label="Secciones del portfolio">
-        <button
-          v-for="(boton, index) in botones"
-          :key="index"
-          type="button"
-          class="nav-btn"
-        >
-          {{ boton }}
-        </button>
-      </nav>
     </header>
-    <img
-      class="corner-image"
-      src="/imagenes/JulietaPortfolio.png"
-      alt="Julieta Vico"
-    >
+    <div class="book-stage">
+      <figure class="book-figure">
+        <img
+          class="book-image"
+          src="/imagenes/libro.png"
+          alt="Libro con post-its de colores"
+        >
+        <nav class="book-postits" aria-label="Secciones del portfolio">
+          <button
+            v-for="boton in botones"
+            :key="boton.texto"
+            type="button"
+            :class="['postit', boton.clase]"
+          >
+            {{ boton.texto }}
+          </button>
+        </nav>
+      </figure>
+    </div>
   </section>
 </template>
 
@@ -32,112 +43,172 @@ const botones = Array.from({ length: 6 }, (_, index) => `Proyecto ${index + 1}`)
 @import url("https://fonts.googleapis.com/css2?family=Carattere&display=swap");
 
 .landing {
+  --page-pad: clamp(0.8rem, 2.2vw, 1.8rem);
   position: relative;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: clamp(1rem, 2vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  padding: var(--page-pad);
   background: rgb(247, 240, 104);
   overflow: hidden;
 }
 
 .portfolio-header {
   position: relative;
-  z-index: 1;
-  width: min(920px, 100%);
-  padding: clamp(1.5rem, 4vw, 3rem);
-  margin-top: clamp(-4.5rem, -11vh, -2rem);
-  border: 0;
-  background: transparent;
-}
-
-.tag {
-  margin: 0;
-  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #0f766e;
+  z-index: 3;
+  width: 100%;
 }
 
 h1 {
-  margin: 0.85rem auto 1.6rem;
+  margin: 0;
   width: fit-content;
   display: flex;
   flex-direction: column;
   font-family: "Carattere", serif;
-  font-size: clamp(3.4rem, 10.5vw, 7.6rem);
+  font-size: clamp(3.3rem, 9.4vw, 7.2rem);
   line-height: 0.9;
-  gap: clamp(0.35rem, 1.8vw, 1rem);
+  gap: clamp(0.2rem, 0.8vw, 0.6rem);
   color: #101828;
 }
 
-.title-top,
+.title-top {
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
 .title-bottom {
   white-space: nowrap;
-}
-
-.title-top {
-  align-self: flex-start;
-  transform: translateX(-0.45em);
-}
-
-.title-bottom {
   align-self: flex-end;
-  transform: translateX(0.7em);
+  transform: translateX(0.52em);
 }
 
-.acciones {
-  width: min(100%, 34rem);
-  margin: clamp(0.45rem, 1.2vw, 0.85rem) auto 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
+.book-stage {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--page-pad)) 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
 }
 
-.nav-btn {
+.book-figure {
+  position: relative;
+  width: min(84vw, 1050px);
+}
+
+.book-image {
+  display: block;
   width: 100%;
-  border-radius: 999px;
-  border: 1px solid #1e293b33;
-  padding: 0.68rem 1rem;
-  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #1e293b;
-  background: #ffffff;
-  transition: background-color 0.2s ease;
-}
-
-.nav-btn:hover {
-  background: #f8fafc;
-}
-
-.corner-image {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  z-index: 2;
-  width: clamp(280px, 48vw, 760px);
-  transform: translateX(-18%);
   height: auto;
   pointer-events: none;
   user-select: none;
 }
 
+.book-postits {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.postit {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1e293b33;
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(0.6rem, 0.95vw, 0.92rem);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s ease;
+}
+
+.postit:hover {
+  background: #f8fafc;
+}
+
+.postit:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.postit-1 {
+  left: 36%;
+  top: 49.6%;
+  width: 9.8%;
+  height: 4.8%;
+}
+
+.postit-2 {
+  left: 37.1%;
+  top: 62.4%;
+  width: 8.4%;
+  height: 4.4%;
+}
+
+.postit-3 {
+  left: 48.9%;
+  top: 62.9%;
+  width: 8.9%;
+  height: 4.6%;
+}
+
+.postit-4 {
+  left: 54.9%;
+  top: 47.9%;
+  width: 9.2%;
+  height: 4.6%;
+}
+
+.postit-5 {
+  left: 63.2%;
+  top: 34.8%;
+  width: 8.8%;
+  height: 4.4%;
+}
+
+.postit-6 {
+  left: 70.5%;
+  top: 42.4%;
+  width: 8.8%;
+  height: 4.4%;
+}
+
+@media (max-width: 900px) {
+  h1 {
+    font-size: clamp(2.9rem, 12vw, 5.2rem);
+  }
+
+  .title-bottom {
+    transform: translateX(0.45em);
+  }
+
+  .book-figure {
+    width: min(94vw, 880px);
+  }
+
+  .postit {
+    font-size: clamp(0.5rem, 1.65vw, 0.78rem);
+    padding: 0.32rem 0.52rem;
+  }
+}
+
 @media (max-width: 640px) {
-  .portfolio-header {
-    margin-top: clamp(-2.2rem, -6vh, -1rem);
+  .landing {
+    --page-pad: 0.85rem;
   }
 
-  .corner-image {
-    width: clamp(220px, 70vw, 420px);
-    transform: translateX(-20%);
-  }
-
-  .nav-btn {
-    font-size: 0.84rem;
-    padding: 0.6rem 0.55rem;
+  .book-figure {
+    width: min(98vw, 720px);
   }
 }
 </style>
