@@ -1,4 +1,5 @@
 import Home from "@/pages/home/Home.vue";
+import SobreMi from "@/pages/about/SobreMi.vue";
 import { createRouter, createWebHashHistory } from "vue-router";
 
 
@@ -11,6 +12,11 @@ export const router = createRouter({
       path: '/',
       name: 'home',
       component: Home
+    },
+    {
+      path: '/sobre-mi',
+      name: 'sobre-mi',
+      component: SobreMi
     },
     {
       path: '/:patchMatch(.*)',

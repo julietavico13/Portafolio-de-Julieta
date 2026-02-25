@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import { RouterLink } from "vue-router"
+
 const botones = [
-  { texto: "Sobre mí", clase: "postit-1" },
+  { texto: "Sobre mí", clase: "postit-1", ruta: "/sobre-mi" },
   { texto: "Proyecto 1", clase: "postit-2" },
   { texto: "Proyecto 2", clase: "postit-3" },
   { texto: "Proyecto 3", clase: "postit-4" },
@@ -13,7 +15,7 @@ const botones = [
   <section class="landing">
     <header class="portfolio-header">
       <h1>
-        <span class="title-top">Portfolio de</span>
+        <span class="title-top">Portafolio de</span>
         <span class="title-bottom">Julieta Vico</span>
       </h1>
     </header>
@@ -24,15 +26,23 @@ const botones = [
           src="/imagenes/libro.png"
           alt="Libro con post-its de colores"
         >
-        <nav class="book-postits" aria-label="Secciones del portfolio">
-          <button
-            v-for="boton in botones"
-            :key="boton.texto"
-            type="button"
-            :class="['postit', boton.clase]"
-          >
-            {{ boton.texto }}
-          </button>
+        <nav class="book-postits" aria-label="Secciones del portafolio">
+          <template v-for="boton in botones" :key="boton.texto">
+            <RouterLink
+              v-if="boton.ruta"
+              :to="boton.ruta"
+              :class="['postit', boton.clase]"
+            >
+              {{ boton.texto }}
+            </RouterLink>
+            <button
+              v-else
+              type="button"
+              :class="['postit', boton.clase]"
+            >
+              {{ boton.texto }}
+            </button>
+          </template>
         </nav>
       </figure>
     </div>
