@@ -18,7 +18,7 @@
   min-height: 100svh;
   display: grid;
   place-items: center;
-  background: #ffffff;
+  background: #92f63b;
   overflow: hidden;
 }
 

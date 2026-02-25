@@ -12,45 +12,61 @@ const botones = [
 </script>
 
 <template>
-  <section class="landing">
-    <header class="portfolio-header">
-      <h1>
-        <span class="title-top">Portafolio de</span>
-        <span class="title-bottom">Julieta Vico</span>
-      </h1>
-    </header>
-    <div class="book-stage">
-      <figure class="book-figure">
-        <img
-          class="book-image"
-          src="/imagenes/libro.png"
-          alt="Libro con post-its de colores"
-        >
-        <nav class="book-postits" aria-label="Secciones del portafolio">
-          <template v-for="boton in botones" :key="boton.texto">
-            <RouterLink
-              v-if="boton.ruta"
-              :to="boton.ruta"
-              :class="['postit', boton.clase]"
-            >
-              {{ boton.texto }}
-            </RouterLink>
-            <button
-              v-else
-              type="button"
-              :class="['postit', boton.clase]"
-            >
-              {{ boton.texto }}
-            </button>
-          </template>
-        </nav>
-      </figure>
-    </div>
-  </section>
+  <main class="home-page">
+    <section class="landing">
+      <header class="portfolio-header">
+        <h1>
+          <span class="title-top">Portafolio de</span>
+          <span class="title-bottom">Julieta Vico</span>
+        </h1>
+      </header>
+      <div class="book-stage">
+        <figure class="book-figure">
+          <img
+            class="book-image"
+            src="/imagenes/libro.png"
+            alt="Libro con post-its de colores"
+          >
+          <nav class="book-postits" aria-label="Secciones del portafolio">
+            <template v-for="boton in botones" :key="boton.texto">
+              <RouterLink
+                v-if="boton.ruta"
+                :to="boton.ruta"
+                :class="['postit', boton.clase]"
+              >
+                {{ boton.texto }}
+              </RouterLink>
+              <button
+                v-else
+                type="button"
+                :class="['postit', boton.clase]"
+              >
+                {{ boton.texto }}
+              </button>
+            </template>
+          </nav>
+        </figure>
+      </div>
+    </section>
+
+    <section class="contacto" aria-label="Contacto">
+      <h2>Contacto</h2>
+      <p>
+        Instagram:
+        <a href="https://instagram.com/julieta133ob1" target="_blank" rel="noreferrer">
+          @julieta133ob1
+        </a>
+      </p>
+    </section>
+  </main>
 </template>
 
 <style scoped>
 @import url("https://fonts.googleapis.com/css2?family=Carattere&display=swap");
+
+.home-page {
+  background: rgb(247, 240, 104);
+}
 
 .landing {
   --page-pad: clamp(0.8rem, 2.2vw, 1.8rem);
@@ -191,6 +207,30 @@ h1 {
   top: 42.4%;
   width: 8.8%;
   height: 4.4%;
+}
+
+.contacto {
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+  text-align: center;
+  background: #ffffff;
+}
+
+.contacto h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #111827;
+}
+
+.contacto p {
+  margin: 0.65rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  color: #374151;
+}
+
+.contacto a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 @media (max-width: 900px) {
