@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { Instagram, Mail } from "lucide-vue-next"
 import { RouterLink } from "vue-router"
 
 const botones = [
@@ -51,12 +52,24 @@ const botones = [
 
     <section class="contacto" aria-label="Contacto">
       <h2>Contacto</h2>
-      <p>
-        Instagram:
-        <a href="https://instagram.com/julieta133ob1" target="_blank" rel="noreferrer">
+      <div class="contacto-links">
+        <a
+          class="contacto-link"
+          href="https://instagram.com/julieta133ob1"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Instagram class="contacto-icon" />
           @julieta133ob1
         </a>
-      </p>
+        <a
+          class="contacto-link"
+          href="mailto:julietavico06@gmail.com"
+        >
+          <Mail class="contacto-icon" />
+          @julietavico06@gmail.com
+        </a>
+      </div>
     </section>
   </main>
 </template>
@@ -221,16 +234,30 @@ h1 {
   color: #111827;
 }
 
-.contacto p {
-  margin: 0.65rem 0 0;
-  font-size: clamp(1rem, 2vw, 1.1rem);
-  color: #374151;
-}
-
 .contacto a {
   color: inherit;
   font-weight: 600;
   text-decoration: none;
+}
+
+.contacto-links {
+  margin-top: 0.65rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  color: #374151;
+}
+
+.contacto-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.contacto-icon {
+  width: 1.1em;
+  height: 1.1em;
 }
 
 @media (max-width: 900px) {
