@@ -5,7 +5,10 @@ const botones = Array.from({ length: 6 }, (_, index) => `Proyecto ${index + 1}`)
 <template>
   <section class="landing">
     <header class="portfolio-header">
-      <h1>Portfolio de Julieta Vico</h1>
+      <h1>
+        <span class="title-top">Portfolio de</span>
+        <span class="title-bottom">Julieta Vico</span>
+      </h1>
       <nav class="acciones" aria-label="Secciones del portfolio">
         <button
           v-for="(boton, index) in botones"
@@ -21,13 +24,14 @@ const botones = Array.from({ length: 6 }, (_, index) => `Proyecto ${index + 1}`)
 </template>
 
 <style scoped>
+@import url("https://fonts.googleapis.com/css2?family=Carattere&display=swap");
 
 .landing {
   min-height: 100svh;
   display: grid;
   place-items: center;
   padding: clamp(1rem, 2vw, 2rem);
-  background: white;
+  background: plum;
 }
 
 .portfolio-header {
@@ -48,11 +52,30 @@ const botones = Array.from({ length: 6 }, (_, index) => `Proyecto ${index + 1}`)
 }
 
 h1 {
-  margin: 0.85rem 0 1.6rem;
-  font-family: "Fraunces", "Times New Roman", serif;
-  font-size: clamp(2rem, 5vw, 3.8rem);
-  line-height: 1.05;
+  margin: 0.85rem auto 1.6rem;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  font-family: "Carattere", "Times New Roman", serif;
+  font-size: clamp(2.6rem, 8vw, 5.4rem);
+  line-height: 0.9;
+  gap: clamp(0.35rem, 1.8vw, 1rem);
   color: #101828;
+}
+
+.title-top,
+.title-bottom {
+  white-space: nowrap;
+}
+
+.title-top {
+  align-self: flex-start;
+  transform: translateX(-0.45em);
+}
+
+.title-bottom {
+  align-self: flex-end;
+  transform: translateX(0.7em);
 }
 
 .acciones {
