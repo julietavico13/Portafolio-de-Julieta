@@ -5,7 +5,7 @@ import { RouterLink } from "vue-router"
 const botones = [
   { texto: "Sobre mí", clase: "postit-1", ruta: "/sobre-mi" },
   { texto: "Proyecto 1", clase: "postit-2", ruta: "/proyecto-1" },
-  { texto: "Proyecto 2", clase: "postit-3" },
+  { texto: "Proyecto 2", clase: "postit-3", ruta: "/proyecto-2" },
   { texto: "Proyecto 3", clase: "postit-4" },
   { texto: "Proyecto 4", clase: "postit-5" },
   { texto: "Proyecto 5", clase: "postit-6" },
