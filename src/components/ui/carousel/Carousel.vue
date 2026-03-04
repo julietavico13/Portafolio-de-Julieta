@@ -6,24 +6,48 @@ import { carouselContextKey } from "./carouselContext"
 
 interface Props {
   class?: HTMLAttributes["class"]
+  loop?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  loop: false,
+})
 
 const currentIndex = ref(0)
 const itemCount = ref(0)
+const hasMultipleItems = computed(() => itemCount.value > 1)
 
-const hasPrev = computed(() => currentIndex.value > 0)
-const hasNext = computed(() => currentIndex.value < itemCount.value - 1)
+const hasPrev = computed(() =>
+  props.loop ? hasMultipleItems.value : currentIndex.value > 0,
+)
+const hasNext = computed(() =>
+  props.loop ? hasMultipleItems.value : currentIndex.value < itemCount.value - 1,
+)
 
 const prev = () => {
-  if (!hasPrev.value) return
-  currentIndex.value -= 1
+  if (!hasMultipleItems.value) return
+
+  if (currentIndex.value > 0) {
+    currentIndex.value -= 1
+    return
+  }
+
+  if (props.loop) {
+    currentIndex.value = itemCount.value - 1
+  }
 }
 
 const next = () => {
-  if (!hasNext.value) return
-  currentIndex.value += 1
+  if (!hasMultipleItems.value) return
+
+  if (currentIndex.value < itemCount.value - 1) {
+    currentIndex.value += 1
+    return
+  }
+
+  if (props.loop) {
+    currentIndex.value = 0
+  }
 }
 
 const setItemCount = (count: number) => {

@@ -5,7 +5,7 @@
 </template>
 
 <style scoped>
-.project-fiveg-page {
+.project-five-page {
   min-height: 100svh;
   display: grid;
   place-items: center;

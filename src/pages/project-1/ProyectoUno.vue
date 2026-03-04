@@ -1,28 +1,98 @@
 <script setup lang="ts">
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel"
+import { computed, ref } from "vue"
+import { ChevronLeft, ChevronRight } from "lucide-vue-next"
+import { Button } from "@/components/ui/button"
 
 const comics = ["/imagenes/comic1.png", "/imagenes/comic2.png"]
+const slideCount = comics.length
+const currentIndex = ref(slideCount > 1 ? 1 : 0)
+const isTransitionEnabled = ref(true)
+
+const displayComics = computed(() => {
+  if (slideCount <= 1) return comics
+  return [comics[slideCount - 1], ...comics, comics[0]]
+})
+
+const trackStyle = computed(() => ({
+  transform: `translateX(-${currentIndex.value * 100}%)`,
+  transition: isTransitionEnabled.value ? "transform 300ms ease-out" : "none",
+}))
+
+const prev = () => {
+  if (slideCount < 2) return
+  isTransitionEnabled.value = true
+  currentIndex.value -= 1
+}
+
+const next = () => {
+  if (slideCount < 2) return
+  isTransitionEnabled.value = true
+  currentIndex.value += 1
+}
+
+const normalizeAfterLoop = () => {
+  if (slideCount < 2) return
+
+  if (currentIndex.value === slideCount + 1) {
+    isTransitionEnabled.value = false
+    currentIndex.value = 1
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        isTransitionEnabled.value = true
+      })
+    })
+    return
+  }
+
+  if (currentIndex.value === 0) {
+    isTransitionEnabled.value = false
+    currentIndex.value = slideCount
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        isTransitionEnabled.value = true
+      })
+    })
+  }
+}
 </script>
 
 <template>
   <section class="comic-page">
     <h1>Cómic</h1>
 
-    <Carousel class="comic-carousel">
-      <CarouselContent>
-        <CarouselItem v-for="comic in comics" :key="comic">
-          <img class="comic-image" :src="comic" alt="Cómic de Julieta Vico">
-        </CarouselItem>
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>
+    <div class="comic-carousel">
+      <div class="comic-viewport">
+        <div class="comic-track" :style="trackStyle" @transitionend="normalizeAfterLoop">
+          <div v-for="(comic, index) in displayComics" :key="`${comic}-${index}`" class="comic-slide">
+            <div class="comic-card">
+              <img class="comic-image" :src="comic" alt="Cómic de Julieta Vico">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        class="comic-nav comic-nav-prev"
+        @click="prev"
+      >
+        <ChevronLeft class="size-4" />
+        <span class="sr-only">Anterior</span>
+      </Button>
+
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        class="comic-nav comic-nav-next"
+        @click="next"
+      >
+        <ChevronRight class="size-4" />
+        <span class="sr-only">Siguiente</span>
+      </Button>
+    </div>
   </section>
 </template>
 
@@ -33,7 +103,7 @@ const comics = ["/imagenes/comic1.png", "/imagenes/comic2.png"]
   flex-direction: column;
   align-items: center;
   padding: clamp(1.2rem, 4vw, 2.2rem) 1rem;
-  background: #be6fff;
+  background: #ffffff;
 }
 
 h1 {
@@ -44,15 +114,52 @@ h1 {
 }
 
 .comic-carousel {
+  position: relative;
   width: min(92vw, 900px);
   margin-top: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.comic-viewport {
+  overflow: hidden;
+}
+
+.comic-track {
+  display: flex;
+  transition: transform 300ms ease-out;
+}
+
+.comic-slide {
+  min-width: 0;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 0.9rem;
+}
+
+.comic-card {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 26px #0000001a;
 }
 
 .comic-image {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.75rem;
-  border: 1px solid #e5e7eb;
+}
+
+.comic-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.comic-nav-prev {
+  left: 0.5rem;
+}
+
+.comic-nav-next {
+  right: 0.5rem;
 }
 </style>
