@@ -93,6 +93,13 @@ const normalizeAfterLoop = () => {
         <span class="sr-only">Siguiente</span>
       </Button>
     </div>
+
+    <article class="project-note">
+      <p>
+        Para la asignatura de ilustración se nos pidió relatar una pequeña historia en forma de
+        cómic. Debía tratar sobre una anécdota propia. ¡Yo le añadí un poco de fantasía a la mía!
+      </p>
+    </article>
   </section>
 </template>
 
@@ -161,5 +168,21 @@ h1 {
 
 .comic-nav-next {
   right: 0.5rem;
+}
+
+.project-note {
+  width: min(92vw, 900px);
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  border: 1px solid #d1d5db;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 26px #0000001a;
+  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.project-note p {
+  margin: 0;
 }
 </style>

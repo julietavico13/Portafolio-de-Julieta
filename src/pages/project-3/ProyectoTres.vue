@@ -66,6 +66,19 @@ onMounted(() => {
           </DialogPortal>
         </Dialog>
       </div>
+
+      <article class="project-note">
+        <p>
+          En este proyecto nos pidieron realizar tres carteles distintos para una obra de teatro
+          sobre los siete pecados capitales. Se sortearon los pecados y a mi compañera Jade Ruiz y
+          a mí nos tocó la gula.
+        </p>
+        <p>
+          La tarea requería que uno de los carteles tuviera una fotografía tomada por nosotras,
+          otro con textura (con una fotografía también hecha por nosotras), y otro usando
+          únicamente figuras geométricas.
+        </p>
+      </article>
     </section>
   </main>
 </template>
@@ -112,6 +125,25 @@ onMounted(() => {
 .vehicle-grid {
   display: grid;
   gap: 1rem;
+}
+
+.project-note {
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  border: 1px solid #d1d5db;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 26px #0000001a;
+  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.project-note p {
+  margin: 0;
+}
+
+.project-note p + p {
+  margin-top: 0.75rem;
 }
 
 .vehicle-card {
