@@ -2,6 +2,7 @@ import Home from "@/pages/home/Home.vue";
 import SobreMi from "@/pages/about/SobreMi.vue";
 import ProyectoUno from "@/pages/project-1/ProyectoUno.vue";
 import ProyectoDos from "@/pages/project-2/ProyectoDos.vue";
+import ProyectoTres from "@/pages/project-3/ProyectoTres.vue";
 import { createRouter, createWebHashHistory } from "vue-router";
 
 
@@ -29,6 +30,11 @@ export const router = createRouter({
       path: '/proyecto-2',
       name: 'proyecto-2',
       component: ProyectoDos
+    },
+    {
+      path: '/proyecto-3',
+      name: 'proyecto-3',
+      component: ProyectoTres
     },
     {
       path: '/:patchMatch(.*)',

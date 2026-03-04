@@ -6,7 +6,7 @@ const botones = [
   { texto: "Sobre mí", clase: "postit-1", ruta: "/sobre-mi" },
   { texto: "Proyecto 1", clase: "postit-2", ruta: "/proyecto-1" },
   { texto: "Proyecto 2", clase: "postit-3", ruta: "/proyecto-2" },
-  { texto: "Proyecto 3", clase: "postit-4" },
+  { texto: "Proyecto 3", clase: "postit-4", ruta: "/proyecto-3" },
   { texto: "Proyecto 4", clase: "postit-5" },
   { texto: "Proyecto 5", clase: "postit-6" },
 ]
@@ -75,7 +75,7 @@ const botones = [
 </template>
 
 <style scoped>
-@import url("https://fonts.googleapis.com/css2?family=Carattere&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap");
 
 .home-page {
   background: rgb(247, 240, 104);
@@ -103,7 +103,7 @@ h1 {
   width: fit-content;
   display: flex;
   flex-direction: column;
-  font-family: "Carattere", serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(3.3rem, 9.4vw, 7.2rem);
   line-height: 0.9;
   gap: clamp(0.2rem, 0.8vw, 0.6rem);
@@ -117,8 +117,8 @@ h1 {
 
 .title-bottom {
   white-space: nowrap;
-  align-self: flex-end;
-  transform: translateX(0.52em);
+  align-self: flex-start;
+  transform: none;
 }
 
 .book-stage {
@@ -263,10 +263,6 @@ h1 {
 @media (max-width: 900px) {
   h1 {
     font-size: clamp(2.9rem, 12vw, 5.2rem);
-  }
-
-  .title-bottom {
-    transform: translateX(0.45em);
   }
 
   .book-figure {
