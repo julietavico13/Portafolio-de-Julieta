@@ -48,7 +48,7 @@ onMounted(() => {
     <header class="hero">
       <div class="hero-copy">
         <h1>Tipografía</h1>
-        <p>Inspirada en Jean-Michel Basquiat</p>
+        <p>inspirada en Jean-Michel Basquiat</p>
       </div>
     </header>
 
@@ -84,6 +84,27 @@ onMounted(() => {
           </DialogPortal>
         </Dialog>
       </div>
+
+      <article class="project-note">
+        <p>
+          Este trabajo lo hice para la asignatura de tipografía. La tarea consistía en crear una
+          tipografía para
+          <a
+            href="https://www.instagram.com/36daysoftype/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            @36daysoftype
+          </a>.
+          Esta debía de ser realizada con técnica libre y aplicarla en tres letras distintas del
+          abecedario.
+        </p>
+        <p>
+          Para ello, pensé en inspirarme en la obra de Basquiat, un artista neoyorquino reconocido
+          por su estilo de arte urbano, además de usar el óleo como técnica en muchas de sus obras.
+          Es por eso que yo elegí este material para pintar mis letras.
+        </p>
+      </article>
     </section>
   </main>
 </template>
@@ -130,6 +151,32 @@ onMounted(() => {
 .vehicle-grid {
   display: grid;
   gap: 1rem;
+}
+
+.project-note {
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  border: 1px solid #d1d5db;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 26px #0000001a;
+  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.project-note p {
+  margin: 0;
+}
+
+.project-note p + p {
+  margin-top: 0.75rem;
+}
+
+.project-note a {
+  color: #111827;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 
 .vehicle-card {

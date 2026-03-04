@@ -11,9 +11,9 @@ import {
 } from "@/components/ui/dialog"
 
 const carteles = [
-  { src: "/imagenes/gula1.png", alt: "Cartel gula 1", width: 1191, height: 1684 },
-  { src: "/imagenes/gula2.png", alt: "Cartel gula 2", width: 1191, height: 1684 },
-  { src: "/imagenes/gula3.png", alt: "Cartel gula 3", width: 1191, height: 1687 },
+  { label: "Cartel fotográfico", src: "/imagenes/gula1.png", alt: "Cartel gula 1", width: 1191, height: 1684 },
+  { label: "Cartel con textura", src: "/imagenes/gula2.png", alt: "Cartel gula 2", width: 1191, height: 1684 },
+  { label: "Cartel geométrico", src: "/imagenes/gula3.png", alt: "Cartel gula 3", width: 1191, height: 1687 },
 ]
 
 onMounted(() => {
@@ -26,78 +26,121 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="project-three-page">
-    <h1>Carteles</h1>
-    <div class="carteles-grid">
-      <Dialog v-for="cartel in carteles" :key="cartel.src">
-        <DialogTrigger as-child>
-          <button
-            type="button"
-            class="cartel-trigger"
-            :aria-label="`Ampliar ${cartel.alt}`"
-          >
-            <img :src="cartel.src" :alt="cartel.alt" :width="cartel.width" :height="cartel.height">
-          </button>
-        </DialogTrigger>
+  <main class="batman-page">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Carteles</h1>
+        <p>para una obra de teatro sobre los siete pecados capitales</p>
+      </div>
+    </header>
 
-        <DialogPortal>
-          <DialogOverlay class="lightbox-overlay" />
-          <DialogContent class="lightbox-content">
-            <DialogTitle class="lightbox-title">{{ cartel.alt }}</DialogTitle>
-            <img
-              :src="cartel.src"
-              :alt="cartel.alt"
-              :width="cartel.width"
-              :height="cartel.height"
-              class="lightbox-image"
+    <section class="vehicles">
+      <div class="vehicle-grid">
+        <Dialog v-for="cartel in carteles" :key="cartel.src">
+          <DialogTrigger as-child>
+            <button
+              type="button"
+              class="vehicle-card vehicle-card-trigger"
+              :aria-label="`Ampliar ${cartel.label}`"
             >
-            <DialogClose class="lightbox-close" aria-label="Cerrar imagen">✕</DialogClose>
-          </DialogContent>
-        </DialogPortal>
-      </Dialog>
-    </div>
-  </section>
+              <img :src="cartel.src" :alt="cartel.alt" :width="cartel.width" :height="cartel.height">
+              <div class="vehicle-content">
+                <h3>{{ cartel.label }}</h3>
+              </div>
+            </button>
+          </DialogTrigger>
+
+          <DialogPortal>
+            <DialogOverlay class="lightbox-overlay" />
+            <DialogContent class="lightbox-content">
+              <DialogTitle class="lightbox-title">{{ cartel.label }}</DialogTitle>
+              <img
+                :src="cartel.src"
+                :alt="cartel.alt"
+                :width="cartel.width"
+                :height="cartel.height"
+                class="lightbox-image"
+              >
+              <DialogClose class="lightbox-close" aria-label="Cerrar imagen">✕</DialogClose>
+            </DialogContent>
+          </DialogPortal>
+        </Dialog>
+      </div>
+    </section>
+  </main>
 </template>
 
 <style scoped>
-.project-three-page {
+.batman-page {
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  padding: clamp(1.2rem, 4vw, 2rem) 1rem;
+  color: #111827;
+  background: #ffffff;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.hero {
+  min-height: auto;
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem 1rem;
   background: #ffffff;
 }
 
-h1 {
+.hero h1 {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 4rem);
-  line-height: 1.1;
+  font-size: clamp(3rem, 10vw, 6rem);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero-copy {
+  text-align: center;
+}
+
+.hero p {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1rem, 2.5vw, 1.45rem);
   color: #111827;
 }
 
-.carteles-grid {
-  width: min(1100px, 95vw);
+.vehicles {
+  width: min(1200px, 94vw);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.vehicle-grid {
   display: grid;
   gap: 1rem;
 }
 
-.cartel-trigger {
+.vehicle-card {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 26px #0000001a;
+}
+
+.vehicle-card-trigger {
   width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 0.75rem;
-  background: transparent;
+  text-align: left;
   cursor: zoom-in;
 }
 
-.carteles-grid img {
+.vehicle-card img {
   width: 100%;
   height: auto;
-  border: 1px solid #d1d5db;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 26px #0000001a;
+  object-fit: contain;
+}
+
+.vehicle-content {
+  padding: 1rem;
+}
+
+.vehicle-content h3 {
+  margin: 0;
+  font-size: 1.4rem;
 }
 
 .lightbox-overlay {
@@ -180,8 +223,8 @@ h1 {
 }
 
 @media (min-width: 900px) {
-  .carteles-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .vehicle-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 </style>
