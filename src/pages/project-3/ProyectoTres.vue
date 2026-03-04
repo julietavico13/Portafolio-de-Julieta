@@ -1,6 +1,6 @@
 <template>
   <section class="project-three-page">
-    <h1>Proyecto 3</h1>
+    <h1>Carteles</h1>
   </section>
 </template>
 
