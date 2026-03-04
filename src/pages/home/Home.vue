@@ -8,7 +8,7 @@ const botones = [
   { texto: "Proyecto 2", clase: "postit-3", ruta: "/proyecto-2" },
   { texto: "Proyecto 3", clase: "postit-4", ruta: "/proyecto-3" },
   { texto: "Proyecto 4", clase: "postit-5", ruta: "/proyecto-4" },
-  { texto: "Proyecto 5", clase: "postit-6" },
+  { texto: "Proyecto 5", clase: "postit-6", ruta: "/proyecto-5" },
 ]
 </script>
 
