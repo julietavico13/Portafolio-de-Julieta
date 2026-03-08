@@ -110,7 +110,7 @@ const normalizeAfterLoop = () => {
   flex-direction: column;
   align-items: center;
   padding: clamp(1.2rem, 4vw, 2.2rem) 1rem;
-  background: #ffffff;
+  background: #27a687;
 }
 
 h1 {
@@ -176,7 +176,7 @@ h1 {
   padding: clamp(1rem, 2.5vw, 1.4rem);
   border: 1px solid #d1d5db;
   border-radius: 1rem;
-  background: #ffffff;
+  background: #c9ece3;
   box-shadow: 0 10px 26px #0000001a;
   font-size: clamp(0.98rem, 1.7vw, 1.08rem);
   line-height: 1.6;

@@ -25,7 +25,7 @@
   align-items: center;
   justify-content: flex-end;
   padding: clamp(1rem, 3vw, 2rem);
-  background: #ffffff;
+  background: #86c8ca;
   overflow: hidden;
 }
 
@@ -37,7 +37,7 @@
   padding: clamp(1rem, 3vw, 1.6rem);
   border: 1px solid #d1d5db;
   border-radius: 1rem;
-  background: #ffffff;
+  background: #e3f4f5;
   box-shadow: 0 10px 26px #0000001a;
   text-align: left;
 }

@@ -79,7 +79,7 @@ onMounted(() => {
 .batman-page {
   min-height: 100svh;
   color: #111827;
-  background: #ffffff;
+  background: #0f976f;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
 }
 
@@ -88,7 +88,7 @@ onMounted(() => {
   display: grid;
   place-items: center;
   padding: clamp(2rem, 5vw, 3.5rem) 1rem 1rem;
-  background: #ffffff;
+  background: #0f976f;
 }
 
 .hero h1 {
@@ -124,7 +124,7 @@ onMounted(() => {
   padding: clamp(1rem, 2.5vw, 1.4rem);
   border: 1px solid #d1d5db;
   border-radius: 1rem;
-  background: #ffffff;
+  background: #c7e9df;
   box-shadow: 0 10px 26px #0000001a;
   font-size: clamp(0.98rem, 1.7vw, 1.08rem);
   line-height: 1.6;

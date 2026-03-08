@@ -1,15 +1,15 @@
 <script lang="ts" setup>
-import { Mail } from "lucide-vue-next"
+import { Instagram, Mail } from "lucide-vue-next"
 import { ref } from "vue"
 import { RouterLink } from "vue-router"
 
 const botones = [
-  { texto: "Sobre mí", clase: "postit-1", ruta: "/sobre-mi" },
-  { texto: "Proyecto 1", clase: "postit-2", ruta: "/proyecto-1" },
-  { texto: "Proyecto 2", clase: "postit-3", ruta: "/proyecto-2" },
-  { texto: "Proyecto 3", clase: "postit-4", ruta: "/proyecto-3" },
-  { texto: "Proyecto 4", clase: "postit-5", ruta: "/proyecto-4" },
-  { texto: "Proyecto 5", clase: "postit-6", ruta: "/proyecto-5" },
+  { texto: "Proyecto 3", clase: "postit-1", ruta: "/proyecto-3" },
+  { texto: "Sobre mí", clase: "postit-2", ruta: "/sobre-mi" },
+  { texto: "Proyecto 1", clase: "postit-3", ruta: "/proyecto-1" },
+  { texto: "Proyecto 5", clase: "postit-4", ruta: "/proyecto-5" },
+  { texto: "Proyecto 2", clase: "postit-5", ruta: "/proyecto-2" },
+  { texto: "Proyecto 4", clase: "postit-6", ruta: "/proyecto-4" },
 ]
 
 const nombre = ref("")
@@ -35,38 +35,44 @@ const enviarMensaje = () => {
   <main class="home-page">
     <section class="landing">
       <header class="portfolio-header">
-        <h1>
-          <span class="title-top">Portafolio de</span>
-          <span class="title-bottom">Julieta Vico</span>
+        <a
+          href="https://instagram.com/julieta133ob1"
+          target="_blank"
+          rel="noreferrer"
+          class="hero-instagram"
+        >
+          <Instagram class="hero-instagram-icon" />
+          <span>@julieta133ob1</span>
+        </a>
+
+        <h1 class="hero-sign">
+          <span class="hero-bracket">[</span>
+          <span class="hero-name">
+            <span class="title-top">Portafolio de</span>
+            <span class="title-bottom">Julieta Vico</span>
+          </span>
+          <span class="hero-bracket">]</span>
         </h1>
       </header>
-      <div class="book-stage">
-        <figure class="book-figure">
-          <img
-            class="book-image"
-            src="/imagenes/libro.png"
-            alt="Libro con post-its de colores"
+
+      <nav class="landing-postits" aria-label="Secciones del portafolio">
+        <template v-for="boton in botones" :key="boton.texto">
+          <RouterLink
+            v-if="boton.ruta"
+            :to="boton.ruta"
+            :class="['postit', boton.clase]"
           >
-          <nav class="book-postits" aria-label="Secciones del portafolio">
-            <template v-for="boton in botones" :key="boton.texto">
-              <RouterLink
-                v-if="boton.ruta"
-                :to="boton.ruta"
-                :class="['postit', boton.clase]"
-              >
-                {{ boton.texto }}
-              </RouterLink>
-              <button
-                v-else
-                type="button"
-                :class="['postit', boton.clase]"
-              >
-                {{ boton.texto }}
-              </button>
-            </template>
-          </nav>
-        </figure>
-      </div>
+            {{ boton.texto }}
+          </RouterLink>
+          <button
+            v-else
+            type="button"
+            :class="['postit', boton.clase]"
+          >
+            {{ boton.texto }}
+          </button>
+        </template>
+      </nav>
     </section>
 
     <section class="contacto" aria-label="Formulario de contacto">
@@ -105,78 +111,133 @@ const enviarMensaje = () => {
 </template>
 
 <style scoped>
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@700;800&display=swap");
 
 .home-page {
-  background: rgb(247, 240, 104);
+  background: #0a7e61;
 }
 
 .landing {
-  --page-pad: clamp(0.8rem, 2.2vw, 1.8rem);
   position: relative;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding: var(--page-pad);
-  background: rgb(247, 240, 104);
+  padding: clamp(1rem, 2.4vw, 1.8rem);
+  background:
+    linear-gradient(
+      to bottom,
+      #bc64a8 0%,
+      #bc64a8 54%,
+      #86c8ca 54%,
+      #86c8ca 61%,
+      #7dc3c8 61%,
+      #7dc3c8 68%,
+      #63bcb9 68%,
+      #63bcb9 75%,
+      #27a687 75%,
+      #27a687 82%,
+      #0f976f 82%,
+      #0f976f 89%,
+      #0a7e61 89%,
+      #0a7e61 100%
+    );
   overflow: hidden;
 }
 
-.portfolio-header {
-  position: relative;
-  z-index: 3;
-  width: 100%;
+.landing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  height: 7%;
+  z-index: 2;
+  background: #86c8ca;
 }
 
-h1 {
+.landing::after {
+  content: "";
+  position: absolute;
+  top: 49.2%;
+  left: clamp(0.3rem, 4vw, 3rem);
+  width: clamp(14rem, 36vw, 28rem);
+  height: clamp(4rem, 10vw, 6.8rem);
+  z-index: 3;
+  background: #86c8ca;
+  border-top-left-radius: 1.2rem;
+  border-top-right-radius: 1.2rem;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: none;
+}
+
+.portfolio-header {
+  margin-top: clamp(4.1rem, 10vw, 7.8rem);
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.hero-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: clamp(0.7rem, 1.4vw, 1.1rem);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #00000026;
+  color: #f4f7f5;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(0.88rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-instagram-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.hero-sign {
   margin: 0;
-  width: fit-content;
+  display: inline-flex;
+  align-items: stretch;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+  color: #f7e55b;
+}
+
+.hero-name {
   display: flex;
   flex-direction: column;
+  align-items: center;
   font-family: "Outfit", sans-serif;
-  font-size: clamp(3.3rem, 9.4vw, 7.2rem);
+  font-size: clamp(3.2rem, 9vw, 6.2rem);
   line-height: 0.9;
   gap: clamp(0.2rem, 0.8vw, 0.6rem);
-  color: #101828;
+  color: #f4f7f5;
+  text-align: center;
 }
 
-.title-top {
-  white-space: nowrap;
-  align-self: flex-start;
-}
-
+.title-top,
 .title-bottom {
   white-space: nowrap;
-  align-self: flex-start;
-  transform: none;
+  align-self: center;
 }
 
-.book-stage {
-  position: absolute;
-  inset: 0 0 calc(-1 * var(--page-pad)) 0;
+.hero-bracket {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  z-index: 1;
+  align-items: center;
+  font-size: clamp(7.4rem, 14vw, 11.5rem);
+  line-height: 0.9;
+  font-family: "Times New Roman", serif;
+  font-weight: 700;
 }
 
-.book-figure {
-  position: relative;
-  width: min(84vw, 1050px);
-}
-
-.book-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-}
-
-.book-postits {
+.landing-postits {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .postit {
@@ -184,77 +245,68 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #1e293b33;
-  border-radius: 999px;
-  padding: 0.4rem 0.7rem;
-  background: #ffffff;
-  color: #1e293b;
+  border: 1px solid #b7aa4f;
+  border-radius: 0.15rem;
+  padding: 0.62rem 1.15rem;
+  background: #efe97a;
+  color: #171717;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
-  font-size: clamp(0.6rem, 0.95vw, 0.92rem);
+  font-size: clamp(1.02rem, 1.45vw, 1.4rem);
   font-weight: 600;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
   cursor: pointer;
-  transform: translate(-50%, -50%);
-  transition: background-color 0.2s ease;
+  transform: translate(-50%, -100%);
+  box-shadow: none;
+  transition: transform 0.18s ease;
+  pointer-events: auto;
 }
 
 .postit:hover {
-  background: #f8fafc;
+  transform: translate(-50%, -102%);
+  box-shadow: none;
 }
 
 .postit:focus-visible {
   outline: 2px solid #111827;
   outline-offset: 2px;
-  border-radius: 999px;
+  border-radius: 0.15rem;
 }
 
 .postit-1 {
-  left: 36%;
-  top: 49.6%;
-  width: 9.8%;
-  height: 4.8%;
+  left: 54%;
+  top: 68%;
 }
 
 .postit-2 {
-  left: 37.1%;
-  top: 62.4%;
-  width: 8.4%;
-  height: 4.4%;
+  left: 21%;
+  top: 61%;
 }
 
 .postit-3 {
-  left: 48.9%;
-  top: 62.9%;
-  width: 8.9%;
-  height: 4.6%;
+  left: 23%;
+  top: 82%;
 }
 
 .postit-4 {
-  left: 54.9%;
-  top: 47.9%;
-  width: 9.2%;
-  height: 4.6%;
+  left: 83%;
+  top: 61%;
 }
 
 .postit-5 {
-  left: 63.2%;
-  top: 34.8%;
-  width: 8.8%;
-  height: 4.4%;
+  left: 40%;
+  top: 75%;
 }
 
 .postit-6 {
-  left: 70.5%;
-  top: 42.4%;
-  width: 8.8%;
-  height: 4.4%;
+  left: 75%;
+  top: 89%;
 }
 
 .contacto {
   padding: clamp(2rem, 6vw, 4rem) 1rem;
-  background: #f3f4f6;
+  background: #0a7e61;
 }
 
 .contacto-wrap {
@@ -266,7 +318,7 @@ h1 {
   margin: 0;
   text-align: center;
   font-size: clamp(1.8rem, 3.5vw, 2.2rem);
-  color: #111827;
+  color: #f4f7f5;
 }
 
 .contacto-form {
@@ -329,8 +381,8 @@ h1 {
   min-height: 2.9rem;
   border: 0;
   border-radius: 0.7rem;
-  background: rgb(106, 90, 205);
-  color: #ffffff;
+  background: #f6e84d;
+  color: #111827;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
@@ -338,31 +390,124 @@ h1 {
 }
 
 .submit-button:hover {
-  background: rgb(88, 75, 171);
+  background: #e9da3f;
 }
 
 @media (max-width: 900px) {
-  h1 {
-    font-size: clamp(2.9rem, 12vw, 5.2rem);
+  .hero-name {
+    font-size: clamp(2.6rem, 12vw, 4.6rem);
   }
 
-  .book-figure {
-    width: min(94vw, 880px);
+  .hero-bracket {
+    font-size: clamp(5.9rem, 17vw, 8.7rem);
   }
 
   .postit {
-    font-size: clamp(0.5rem, 1.65vw, 0.78rem);
-    padding: 0.32rem 0.52rem;
+    font-size: clamp(0.9rem, 2.4vw, 1.25rem);
+    padding: 0.5rem 0.9rem;
+  }
+
+  .postit-1 {
+    left: 51%;
+    top: 68%;
+  }
+
+  .postit-2 {
+    left: 23%;
+    top: 61%;
+  }
+
+  .postit-3 {
+    left: 24%;
+    top: 82%;
+  }
+
+  .postit-4 {
+    left: 82%;
+    top: 61%;
+  }
+
+  .postit-5 {
+    left: 44%;
+    top: 75%;
+  }
+
+  .postit-6 {
+    left: 74%;
+    top: 89%;
   }
 }
 
 @media (max-width: 640px) {
   .landing {
-    --page-pad: 0.85rem;
+    min-height: 100svh;
+    padding: 1rem 0.9rem 1.4rem;
   }
 
-  .book-figure {
-    width: min(98vw, 720px);
+  .landing::after {
+    left: clamp(0.2rem, 2vw, 0.8rem);
+    width: clamp(11rem, 52vw, 16rem);
+    height: clamp(3.2rem, 14vw, 4.8rem);
+  }
+
+  .portfolio-header {
+    margin-top: 2.8rem;
+  }
+
+  .hero-instagram {
+    font-size: 0.84rem;
+    padding: 0.3rem 0.58rem;
+  }
+
+  .landing-postits {
+    position: absolute;
+    inset: 0;
+    margin-top: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .postit {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    width: auto;
+    min-height: 0;
+    font-size: clamp(0.88rem, 3.9vw, 1.08rem);
+    padding: 0.42rem 0.72rem;
+  }
+
+  .postit:hover {
+    transform: translate(-50%, -102%);
+  }
+
+  .postit-1 {
+    left: 50%;
+    top: 68%;
+  }
+
+  .postit-2 {
+    left: 24%;
+    top: 61%;
+  }
+
+  .postit-3 {
+    left: 24%;
+    top: 82%;
+  }
+
+  .postit-4 {
+    left: 80%;
+    top: 61%;
+  }
+
+  .postit-5 {
+    left: 45%;
+    top: 75%;
+  }
+
+  .postit-6 {
+    left: 74%;
+    top: 89%;
   }
 }
 </style>
