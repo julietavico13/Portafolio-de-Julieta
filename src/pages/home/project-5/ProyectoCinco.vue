@@ -57,10 +57,6 @@ onMounted(() => {
                 loading="lazy"
               />
               <img v-else :src="pieza.src" :alt="pieza.alt">
-
-              <div class="vehicle-content">
-                <h3>{{ pieza.label }}</h3>
-              </div>
             </button>
           </DialogTrigger>
 
@@ -182,15 +178,6 @@ onMounted(() => {
   height: min(70svh, 900px);
   border: 0;
   background: #ffffff;
-}
-
-.vehicle-content {
-  padding: 1rem;
-}
-
-.vehicle-content h3 {
-  margin: 0;
-  font-size: 1.4rem;
 }
 
 .lightbox-overlay {

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { Instagram, Mail } from "lucide-vue-next"
+import { Mail } from "lucide-vue-next"
+import { ref } from "vue"
 import { RouterLink } from "vue-router"
 
 const botones = [
@@ -10,6 +11,24 @@ const botones = [
   { texto: "Proyecto 4", clase: "postit-5", ruta: "/proyecto-4" },
   { texto: "Proyecto 5", clase: "postit-6", ruta: "/proyecto-5" },
 ]
+
+const nombre = ref("")
+const apellidos = ref("")
+const mensaje = ref("")
+
+const enviarMensaje = () => {
+  const nombreCompleto = [nombre.value.trim(), apellidos.value.trim()]
+    .filter(Boolean)
+    .join(" ")
+
+  const asunto = nombreCompleto
+    ? `Contacto de ${nombreCompleto}`
+    : "Contacto desde el portafolio"
+
+  const body = mensaje.value.trim()
+  const mailto = `mailto:julietavico06@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(body)}`
+  window.location.href = mailto
+}
 </script>
 
 <template>
@@ -50,25 +69,36 @@ const botones = [
       </div>
     </section>
 
-    <section class="contacto" aria-label="Contacto">
-      <h2>Contacto</h2>
-      <div class="contacto-links">
-        <a
-          class="contacto-link"
-          href="https://instagram.com/julieta133ob1"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Instagram class="contacto-icon" />
-          @julieta133ob1
-        </a>
-        <a
-          class="contacto-link"
-          href="mailto:julietavico06@gmail.com"
-        >
-          <Mail class="contacto-icon" />
-          @julietavico06@gmail.com
-        </a>
+    <section class="contacto" aria-label="Formulario de contacto">
+      <div class="contacto-wrap">
+        <h2>Contacta conmigo</h2>
+
+        <form class="contacto-form" @submit.prevent="enviarMensaje">
+          <div class="campo">
+            <label for="nomen">Nombre</label>
+            <input id="nomen" v-model="nombre" type="text" required>
+          </div>
+
+          <div class="campo">
+            <label for="cognomen">Apellidos</label>
+            <input id="cognomen" v-model="apellidos" type="text" required>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje" class="mensaje-label">
+              Mensaje
+              <Mail class="mensaje-icon" />
+            </label>
+            <textarea
+              id="mensaje"
+              v-model="mensaje"
+              rows="6"
+              required
+            />
+          </div>
+
+          <button type="submit" class="submit-button">Enviar solicitud</button>
+        </form>
       </div>
     </section>
   </main>
@@ -223,41 +253,92 @@ h1 {
 }
 
 .contacto {
-  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
-  text-align: center;
-  background: #ffffff;
+  padding: clamp(2rem, 6vw, 4rem) 1rem;
+  background: #f3f4f6;
+}
+
+.contacto-wrap {
+  width: min(100%, 760px);
+  margin: 0 auto;
 }
 
 .contacto h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+  font-size: clamp(1.8rem, 3.5vw, 2.2rem);
   color: #111827;
 }
 
-.contacto a {
-  color: inherit;
+.contacto-form {
+  margin-top: clamp(1.2rem, 2.5vw, 1.6rem);
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 26px #00000014;
+}
+
+.campo {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.campo label {
   font-weight: 600;
-  text-decoration: none;
+  font-size: 0.95rem;
+  color: #1f2937;
 }
 
-.contacto-links {
-  margin-top: 0.65rem;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  font-size: clamp(1rem, 2vw, 1.1rem);
-  color: #374151;
-}
-
-.contacto-link {
+.mensaje-label {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
 }
 
-.contacto-icon {
-  width: 1.1em;
-  height: 1.1em;
+.mensaje-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  padding: 0.6rem 0.75rem;
+  color: #111827;
+}
+
+.campo textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible {
+  outline: 2px solid #6a5acd;
+  outline-offset: 1px;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 2.9rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: rgb(106, 90, 205);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-button:hover {
+  background: rgb(88, 75, 171);
 }
 
 @media (max-width: 900px) {
