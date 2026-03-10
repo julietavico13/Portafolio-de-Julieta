@@ -13,7 +13,7 @@ const ordenFotos = [6, 2, 3, 4, 5, 7, 10, 8, 9, 1]
 
 const fotos = ordenFotos.map((number) => {
   return {
-    src: `/imagenes/martinparr${number}.png`,
+    src: `/imagenes/martinparr${number}.jpg`,
     alt: `Fotografía ${number}`,
   }
 })

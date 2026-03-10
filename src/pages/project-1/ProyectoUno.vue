@@ -57,56 +57,63 @@ const normalizeAfterLoop = () => {
 </script>
 
 <template>
-  <section class="min-h-svh bg-gradient-to-br from-[#DEEDFF] via-[#2D3DD6] to-[#FFBFEC] px-4 py-6 sm:py-10 flex flex-col items-center">
-    <h1 class="text-3xl font-semibold text-slate-900 sm:text-4xl">Cómic</h1>
+  <main class="min-h-svh bg-linear-to-br from-[#DEEDFF] via-[#2D3DD6] to-[#FFBFEC] text-slate-900">
+    <header class="grid place-items-center bg-transparent px-4 pb-4 pt-8 sm:pt-12">
+      <div class="text-center">
+        <h1 class="text-4xl font-semibold sm:text-6xl">Cómic</h1>
+        <p class="mt-2 text-base sm:text-lg">sobre una anécdota propia</p>
+      </div>
+    </header>
 
-    <div class="relative mt-4 w-full max-w-[900px] sm:mt-6">
-      <div class="overflow-hidden">
-        <div
-          class="flex transition-transform duration-300 ease-out"
-          :style="trackStyle"
-          @transitionend="normalizeAfterLoop"
-        >
+    <section class="mx-auto w-full max-w-225 px-4 pb-16 pt-2 sm:pt-4">
+      <div class="relative mt-4 w-full sm:mt-6">
+        <div class="overflow-hidden">
           <div
-            v-for="(comic, index) in displayComics"
-            :key="`${comic}-${index}`"
-            class="min-w-0 flex-[0_0_100%] p-4"
+            class="flex transition-transform duration-300 ease-out"
+            :style="trackStyle"
+            @transitionend="normalizeAfterLoop"
           >
-            <div class="overflow-hidden rounded-2xl border border-white/60 bg-white/90 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.55)] backdrop-blur-sm">
-              <img class="block h-auto w-full" :src="comic" alt="Cómic de Julieta Vico">
+            <div
+              v-for="(comic, index) in displayComics"
+              :key="`${comic}-${index}`"
+              class="min-w-0 flex-[0_0_100%] p-4"
+            >
+              <div class="overflow-hidden rounded-2xl border border-white/60 bg-white/90 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.55)] backdrop-blur-sm">
+                <img class="block h-auto w-full" :src="comic" alt="Cómic de Julieta Vico">
+              </div>
             </div>
           </div>
         </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          class="absolute left-2 top-1/2 -translate-y-1/2"
+          @click="prev"
+        >
+          <ChevronLeft class="size-4" />
+          <span class="sr-only">Anterior</span>
+        </Button>
+
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          class="absolute right-2 top-1/2 -translate-y-1/2"
+          @click="next"
+        >
+          <ChevronRight class="size-4" />
+          <span class="sr-only">Siguiente</span>
+        </Button>
       </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        class="absolute left-2 top-1/2 -translate-y-1/2"
-        @click="prev"
-      >
-        <ChevronLeft class="size-4" />
-        <span class="sr-only">Anterior</span>
-      </Button>
-
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        class="absolute right-2 top-1/2 -translate-y-1/2"
-        @click="next"
-      >
-        <ChevronRight class="size-4" />
-        <span class="sr-only">Siguiente</span>
-      </Button>
-    </div>
-
-    <article class="mt-10 w-full max-w-[900px] rounded-2xl border border-white/70 bg-[#DEEDFF] p-5 text-base leading-relaxed text-slate-800 shadow-xl sm:mt-16 sm:p-6">
-      <p>
-        Para la asignatura de ilustración se nos pidió relatar una pequeña historia en forma de
-        cómic. Debía tratar sobre una anécdota propia. ¡Yo le añadí un poco de fantasía a la mía!
-      </p>
-    </article>
-  </section>
+      <article class="mt-10 rounded-2xl border border-white/70 bg-[#DEEDFF] p-5 text-base leading-relaxed text-slate-800 shadow-xl sm:mt-16 sm:p-6">
+        <p>
+          Para la asignatura de ilustración se nos pidió relatar una pequeña historia en forma de
+          cómic. Debía tratar sobre una anécdota propia. ¡Yo le añadí un poco de fantasía a la mía!
+        </p>
+      </article>
+    </section>
+  </main>
 </template>

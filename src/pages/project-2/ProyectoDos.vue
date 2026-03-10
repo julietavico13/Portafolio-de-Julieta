@@ -13,21 +13,21 @@ import {
 const letras = [
   {
     label: 'Letra "O"',
-    src: "/imagenes/basquiat1.png",
+    src: "/imagenes/basquiat1.jpg",
     alt: 'Detalle de la letra "O"',
     width: 1020,
     height: 1020,
   },
   {
     label: 'Letra "i"',
-    src: "/imagenes/basquiat2.png",
+    src: "/imagenes/basquiat2.jpg",
     alt: 'Detalle de la letra "i"',
     width: 1020,
     height: 1020,
   },
   {
     label: 'Letra "x"',
-    src: "/imagenes/basquiat3.png",
+    src: "/imagenes/basquiat3.jpg",
     alt: 'Detalle de la letra "x"',
     width: 1020,
     height: 1020,

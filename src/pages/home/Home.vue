@@ -1,45 +1,21 @@
 <script lang="ts" setup>
 import { Instagram, Mail } from "lucide-vue-next"
-import { onBeforeUnmount, ref } from "vue"
 import { RouterLink } from "vue-router"
-import { Button } from "@/components/ui/button"
 import { useContactForm } from "@/composables/useContactForm"
 import { useProjects } from "@/composables/useProjects"
 
 const botones = [
-  { id: "3", texto: "Proyecto 3", clase: "postit-1", ruta: "/proyectos/3" },
-  { id: null, texto: "Sobre mí", clase: "postit-2", ruta: "/sobre-mi" },
-  { id: "1", texto: "Proyecto 1", clase: "postit-3", ruta: "/proyectos/1" },
-  { id: "5", texto: "Proyecto 5", clase: "postit-4", ruta: "/proyectos/5" },
-  { id: "2", texto: "Proyecto 2", clase: "postit-5", ruta: "/proyectos/2" },
-  { id: "4", texto: "Proyecto 4", clase: "postit-6", ruta: "/proyectos/4" },
+  { texto: "Proyecto 3", clase: "postit-1", ruta: "/proyectos/3" },
+  { texto: "Sobre mí", clase: "postit-2", ruta: "/sobre-mi" },
+  { texto: "Proyecto 1", clase: "postit-3", ruta: "/proyectos/1" },
+  { texto: "Proyecto 5", clase: "postit-4", ruta: "/proyectos/5" },
+  { texto: "Proyecto 2", clase: "postit-5", ruta: "/proyectos/2" },
+  { texto: "Proyecto 4", clase: "postit-6", ruta: "/proyectos/4" },
 ]
 
 const { featured } = useProjects()
 const { nombre, apellidos, mensaje, enviar } = useContactForm({
   email: "julietavico06@gmail.com",
-})
-
-const activeProject = ref<string | null>(null)
-let highlightTimeout: number | undefined
-
-const llevarArriba = (projectId: string) => {
-  activeProject.value = projectId
-  window.scrollTo({ top: 0, behavior: "smooth" })
-
-  if (highlightTimeout) {
-    window.clearTimeout(highlightTimeout)
-  }
-
-  highlightTimeout = window.setTimeout(() => {
-    activeProject.value = null
-  }, 1800)
-}
-
-onBeforeUnmount(() => {
-  if (highlightTimeout) {
-    window.clearTimeout(highlightTimeout)
-  }
 })
 </script>
 
@@ -68,30 +44,14 @@ onBeforeUnmount(() => {
       </header>
 
       <nav class="landing-postits" aria-label="Secciones del portafolio">
-        <template v-for="boton in botones" :key="boton.texto">
-          <RouterLink
-            v-if="boton.ruta"
-            :to="boton.ruta"
-            :class="[
-              'postit',
-              boton.clase,
-              { 'postit-highlight': boton.id === activeProject && activeProject !== null },
-            ]"
-          >
-            {{ boton.texto }}
-          </RouterLink>
-          <button
-            v-else
-            type="button"
-            :class="[
-              'postit',
-              boton.clase,
-              { 'postit-highlight': boton.id === activeProject && activeProject !== null },
-            ]"
-          >
-            {{ boton.texto }}
-          </button>
-        </template>
+        <RouterLink
+          v-for="boton in botones"
+          :key="boton.texto"
+          :to="boton.ruta"
+          :class="['postit', boton.clase]"
+        >
+          {{ boton.texto }}
+        </RouterLink>
       </nav>
     </section>
 
@@ -115,10 +75,11 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <article
+          <RouterLink
             v-for="project in featured"
             :key="project.id"
-            class="group flex h-full flex-col gap-3 rounded-2xl border border-white/50 bg-white/90 p-5 text-left shadow-lg transition hover:-translate-y-1 hover:border-white hover:bg-white"
+            :to="project.route"
+            class="group flex h-full flex-col gap-3 rounded-2xl border border-white/50 bg-white/90 p-5 text-left shadow-lg transition hover:-translate-y-1 hover:border-white hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <div class="flex flex-wrap gap-2">
               <span
@@ -138,14 +99,12 @@ onBeforeUnmount(() => {
             <p class="text-sm text-slate-600">
               {{ project.summary }}
             </p>
-            <Button
-              type="button"
-              class="mt-auto w-fit rounded-full bg-[#FFFCCE] text-sm font-semibold text-[#1B22A6] shadow-sm transition hover:bg-[#FFBFEC]"
-              @click="llevarArriba(project.id)"
+            <span
+              class="mt-auto w-fit rounded-full bg-[#FFFCCE] px-4 py-2 text-sm font-semibold text-[#1B22A6] shadow-sm transition group-hover:bg-[#FFBFEC]"
             >
               Ver proyecto
-            </Button>
-          </article>
+            </span>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -287,11 +246,19 @@ onBeforeUnmount(() => {
   font-size: clamp(0.88rem, 1.3vw, 1.08rem);
   font-weight: 600;
   text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .hero-instagram-icon {
   width: 1.05rem;
   height: 1.05rem;
+}
+
+.hero-instagram:hover {
+  transform: translateY(-0.25rem);
+  box-shadow:
+    0 0.8rem 1.6rem rgba(27, 34, 166, 0.2),
+    0 0 1.2rem rgba(255, 191, 236, 0.35);
 }
 
 .hero-sign {
@@ -362,8 +329,10 @@ onBeforeUnmount(() => {
 }
 
 .postit:hover {
-  transform: translate(-50%, -102%);
-  box-shadow: none;
+  transform: translate(-50%, -108%);
+  box-shadow:
+    0 0.8rem 1.6rem rgba(27, 34, 166, 0.25),
+    0 0 1.2rem rgba(255, 191, 236, 0.35);
 }
 
 .postit-highlight {
@@ -495,8 +464,8 @@ onBeforeUnmount(() => {
     padding: 0.42rem 0.72rem;
   }
 
-  .postit:hover {
-    transform: translate(-50%, -102%);
+.postit:hover {
+    transform: translate(-50%, -108%);
   }
 
   .postit-1 {
