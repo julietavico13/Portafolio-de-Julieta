@@ -1,21 +1,44 @@
 <script lang="ts" setup>
 import { Instagram, Mail } from "lucide-vue-next"
+import { onBeforeUnmount, ref } from "vue"
 import { RouterLink } from "vue-router"
 import { useContactForm } from "@/composables/useContactForm"
 import { useProjects } from "@/composables/useProjects"
 
 const botones = [
-  { texto: "Proyecto 3", clase: "postit-1", ruta: "/proyectos/3" },
-  { texto: "Sobre mí", clase: "postit-2", ruta: "/sobre-mi" },
-  { texto: "Proyecto 1", clase: "postit-3", ruta: "/proyectos/1" },
-  { texto: "Proyecto 5", clase: "postit-4", ruta: "/proyectos/5" },
-  { texto: "Proyecto 2", clase: "postit-5", ruta: "/proyectos/2" },
-  { texto: "Proyecto 4", clase: "postit-6", ruta: "/proyectos/4" },
+  { id: "3", texto: "Proyecto 3", clase: "postit-1", ruta: "/proyectos/3" },
+  { id: null, texto: "Sobre mí", clase: "postit-2", ruta: "/sobre-mi" },
+  { id: "1", texto: "Proyecto 1", clase: "postit-3", ruta: "/proyectos/1" },
+  { id: "5", texto: "Proyecto 5", clase: "postit-4", ruta: "/proyectos/5" },
+  { id: "2", texto: "Proyecto 2", clase: "postit-5", ruta: "/proyectos/2" },
+  { id: "4", texto: "Proyecto 4", clase: "postit-6", ruta: "/proyectos/4" },
 ]
 
 const { featured } = useProjects()
 const { nombre, apellidos, mensaje, enviar } = useContactForm({
   email: "julietavico06@gmail.com",
+})
+
+const activeProject = ref<string | null>(null)
+let highlightTimeout: number | undefined
+
+const llevarArriba = (projectId: string) => {
+  activeProject.value = projectId
+  window.scrollTo({ top: 0, behavior: "smooth" })
+
+  if (highlightTimeout) {
+    window.clearTimeout(highlightTimeout)
+  }
+
+  highlightTimeout = window.setTimeout(() => {
+    activeProject.value = null
+  }, 1800)
+}
+
+onBeforeUnmount(() => {
+  if (highlightTimeout) {
+    window.clearTimeout(highlightTimeout)
+  }
 })
 </script>
 
@@ -48,7 +71,11 @@ const { nombre, apellidos, mensaje, enviar } = useContactForm({
           v-for="boton in botones"
           :key="boton.texto"
           :to="boton.ruta"
-          :class="['postit', boton.clase]"
+          :class="[
+            'postit',
+            boton.clase,
+            { 'postit-highlight': boton.id !== null && boton.id === activeProject },
+          ]"
         >
           {{ boton.texto }}
         </RouterLink>
@@ -75,36 +102,42 @@ const { nombre, apellidos, mensaje, enviar } = useContactForm({
         </div>
 
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <RouterLink
+          <article
             v-for="project in featured"
             :key="project.id"
-            :to="project.route"
             class="group flex h-full flex-col gap-3 rounded-2xl border border-white/50 bg-white/90 p-5 text-left shadow-lg transition hover:-translate-y-1 hover:border-white hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <div class="flex flex-wrap gap-2">
-              <span
-                v-for="tag in project.tags"
-                :key="tag"
-                class="rounded-full bg-[#FFBFEC] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-[#1B22A6]"
-              >
-                {{ tag }}
-              </span>
-            </div>
-            <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#456AFF]">
-              Proyecto {{ project.id }}
-            </p>
-            <h3 class="text-lg font-semibold text-slate-900 group-hover:text-slate-950">
-              {{ project.title }}
-            </h3>
-            <p class="text-sm text-slate-600">
-              {{ project.summary }}
-            </p>
-            <span
-              class="mt-auto w-fit rounded-full bg-[#FFFCCE] px-4 py-2 text-sm font-semibold text-[#1B22A6] shadow-sm transition group-hover:bg-[#FFBFEC]"
+            <RouterLink
+              :to="project.route"
+              class="flex flex-col gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <div class="flex flex-wrap gap-2">
+                <span
+                  v-for="tag in project.tags"
+                  :key="tag"
+                  class="rounded-full bg-[#FFBFEC] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-[#1B22A6]"
+                >
+                  {{ tag }}
+                </span>
+              </div>
+              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#456AFF]">
+                Proyecto {{ project.id }}
+              </p>
+              <h3 class="text-lg font-semibold text-slate-900 group-hover:text-slate-950">
+                {{ project.title }}
+              </h3>
+              <p class="text-sm text-slate-600">
+                {{ project.summary }}
+              </p>
+            </RouterLink>
+            <button
+              type="button"
+              class="mt-auto w-fit rounded-full bg-[#FFFCCE] px-4 py-2 text-sm font-semibold text-[#1B22A6] shadow-sm transition hover:bg-[#FFBFEC]"
+              @click="llevarArriba(project.id)"
             >
               Ver proyecto
-            </span>
-          </RouterLink>
+            </button>
+          </article>
         </div>
       </div>
     </section>
