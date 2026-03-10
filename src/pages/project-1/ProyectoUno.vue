@@ -57,15 +57,23 @@ const normalizeAfterLoop = () => {
 </script>
 
 <template>
-  <section class="comic-page">
-    <h1>Cómic</h1>
+  <section class="min-h-svh bg-gradient-to-br from-[#DEEDFF] via-[#2D3DD6] to-[#FFBFEC] px-4 py-6 sm:py-10 flex flex-col items-center">
+    <h1 class="text-3xl font-semibold text-slate-900 sm:text-4xl">Cómic</h1>
 
-    <div class="comic-carousel">
-      <div class="comic-viewport">
-        <div class="comic-track" :style="trackStyle" @transitionend="normalizeAfterLoop">
-          <div v-for="(comic, index) in displayComics" :key="`${comic}-${index}`" class="comic-slide">
-            <div class="comic-card">
-              <img class="comic-image" :src="comic" alt="Cómic de Julieta Vico">
+    <div class="relative mt-4 w-full max-w-[900px] sm:mt-6">
+      <div class="overflow-hidden">
+        <div
+          class="flex transition-transform duration-300 ease-out"
+          :style="trackStyle"
+          @transitionend="normalizeAfterLoop"
+        >
+          <div
+            v-for="(comic, index) in displayComics"
+            :key="`${comic}-${index}`"
+            class="min-w-0 flex-[0_0_100%] p-4"
+          >
+            <div class="overflow-hidden rounded-2xl border border-white/60 bg-white/90 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.55)] backdrop-blur-sm">
+              <img class="block h-auto w-full" :src="comic" alt="Cómic de Julieta Vico">
             </div>
           </div>
         </div>
@@ -75,7 +83,7 @@ const normalizeAfterLoop = () => {
         type="button"
         variant="outline"
         size="icon"
-        class="comic-nav comic-nav-prev"
+        class="absolute left-2 top-1/2 -translate-y-1/2"
         @click="prev"
       >
         <ChevronLeft class="size-4" />
@@ -86,7 +94,7 @@ const normalizeAfterLoop = () => {
         type="button"
         variant="outline"
         size="icon"
-        class="comic-nav comic-nav-next"
+        class="absolute right-2 top-1/2 -translate-y-1/2"
         @click="next"
       >
         <ChevronRight class="size-4" />
@@ -94,7 +102,7 @@ const normalizeAfterLoop = () => {
       </Button>
     </div>
 
-    <article class="project-note">
+    <article class="mt-10 w-full max-w-[900px] rounded-2xl border border-white/70 bg-[#DEEDFF] p-5 text-base leading-relaxed text-slate-800 shadow-xl sm:mt-16 sm:p-6">
       <p>
         Para la asignatura de ilustración se nos pidió relatar una pequeña historia en forma de
         cómic. Debía tratar sobre una anécdota propia. ¡Yo le añadí un poco de fantasía a la mía!
@@ -102,87 +110,3 @@ const normalizeAfterLoop = () => {
     </article>
   </section>
 </template>
-
-<style scoped>
-.comic-page {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(1.2rem, 4vw, 2.2rem) 1rem;
-  background: #27a687;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
-  color: #111827;
-}
-
-.comic-carousel {
-  position: relative;
-  width: min(92vw, 900px);
-  margin-top: clamp(1rem, 2.5vw, 1.6rem);
-}
-
-.comic-viewport {
-  overflow: hidden;
-}
-
-.comic-track {
-  display: flex;
-  transition: transform 300ms ease-out;
-}
-
-.comic-slide {
-  min-width: 0;
-  flex: 0 0 100%;
-  box-sizing: border-box;
-  padding: 0.9rem;
-}
-
-.comic-card {
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 10px 26px #0000001a;
-}
-
-.comic-image {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.comic-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.comic-nav-prev {
-  left: 0.5rem;
-}
-
-.comic-nav-next {
-  right: 0.5rem;
-}
-
-.project-note {
-  width: min(92vw, 900px);
-  margin-top: clamp(3rem, 8vw, 5rem);
-  padding: clamp(1rem, 2.5vw, 1.4rem);
-  border: 1px solid #d1d5db;
-  border-radius: 1rem;
-  background: #c9ece3;
-  box-shadow: 0 10px 26px #0000001a;
-  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
-  line-height: 1.6;
-}
-
-.project-note p {
-  margin: 0;
-}
-</style>

@@ -1,5 +1,7 @@
 import Home from "@/pages/home/Home.vue";
 import SobreMi from "@/pages/about/SobreMi.vue";
+import ProyectosLayout from "@/pages/projects/ProyectosLayout.vue";
+import ProyectosIndex from "@/pages/projects/ProyectosIndex.vue";
 import ProyectoUno from "@/pages/project-1/ProyectoUno.vue";
 import ProyectoDos from "@/pages/project-2/ProyectoDos.vue";
 import ProyectoTres from "@/pages/project-3/ProyectoTres.vue";
@@ -24,29 +26,60 @@ export const router = createRouter({
       component: SobreMi
     },
     {
+      path: '/proyectos',
+      component: ProyectosLayout,
+      children: [
+        {
+          path: '',
+          name: 'proyectos',
+          component: ProyectosIndex
+        },
+        {
+          path: '1',
+          name: 'proyecto-1',
+          component: ProyectoUno
+        },
+        {
+          path: '2',
+          name: 'proyecto-2',
+          component: ProyectoDos
+        },
+        {
+          path: '3',
+          name: 'proyecto-3',
+          component: ProyectoTres
+        },
+        {
+          path: '4',
+          name: 'proyecto-4',
+          component: ProyectoCuatro
+        },
+        {
+          path: '5',
+          name: 'proyecto-5',
+          component: ProyectoCinco
+        },
+      ]
+    },
+    {
       path: '/proyecto-1',
-      name: 'proyecto-1',
-      component: ProyectoUno
+      redirect: '/proyectos/1'
     },
     {
       path: '/proyecto-2',
-      name: 'proyecto-2',
-      component: ProyectoDos
+      redirect: '/proyectos/2'
     },
     {
       path: '/proyecto-3',
-      name: 'proyecto-3',
-      component: ProyectoTres
+      redirect: '/proyectos/3'
     },
     {
       path: '/proyecto-4',
-      name: 'proyecto-4',
-      component: ProyectoCuatro
+      redirect: '/proyectos/4'
     },
     {
       path: '/proyecto-5',
-      name: 'proyecto-5',
-      component: ProyectoCinco
+      redirect: '/proyectos/5'
     },
     {
       path: '/:patchMatch(.*)',

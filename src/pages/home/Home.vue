@@ -1,34 +1,46 @@
 <script lang="ts" setup>
 import { Instagram, Mail } from "lucide-vue-next"
-import { ref } from "vue"
+import { onBeforeUnmount, ref } from "vue"
 import { RouterLink } from "vue-router"
+import { Button } from "@/components/ui/button"
+import { useContactForm } from "@/composables/useContactForm"
+import { useProjects } from "@/composables/useProjects"
 
 const botones = [
-  { texto: "Proyecto 3", clase: "postit-1", ruta: "/proyecto-3" },
-  { texto: "Sobre mí", clase: "postit-2", ruta: "/sobre-mi" },
-  { texto: "Proyecto 1", clase: "postit-3", ruta: "/proyecto-1" },
-  { texto: "Proyecto 5", clase: "postit-4", ruta: "/proyecto-5" },
-  { texto: "Proyecto 2", clase: "postit-5", ruta: "/proyecto-2" },
-  { texto: "Proyecto 4", clase: "postit-6", ruta: "/proyecto-4" },
+  { id: "3", texto: "Proyecto 3", clase: "postit-1", ruta: "/proyectos/3" },
+  { id: null, texto: "Sobre mí", clase: "postit-2", ruta: "/sobre-mi" },
+  { id: "1", texto: "Proyecto 1", clase: "postit-3", ruta: "/proyectos/1" },
+  { id: "5", texto: "Proyecto 5", clase: "postit-4", ruta: "/proyectos/5" },
+  { id: "2", texto: "Proyecto 2", clase: "postit-5", ruta: "/proyectos/2" },
+  { id: "4", texto: "Proyecto 4", clase: "postit-6", ruta: "/proyectos/4" },
 ]
 
-const nombre = ref("")
-const apellidos = ref("")
-const mensaje = ref("")
+const { featured } = useProjects()
+const { nombre, apellidos, mensaje, enviar } = useContactForm({
+  email: "julietavico06@gmail.com",
+})
 
-const enviarMensaje = () => {
-  const nombreCompleto = [nombre.value.trim(), apellidos.value.trim()]
-    .filter(Boolean)
-    .join(" ")
+const activeProject = ref<string | null>(null)
+let highlightTimeout: number | undefined
 
-  const asunto = nombreCompleto
-    ? `Contacto de ${nombreCompleto}`
-    : "Contacto desde el portafolio"
+const llevarArriba = (projectId: string) => {
+  activeProject.value = projectId
+  window.scrollTo({ top: 0, behavior: "smooth" })
 
-  const body = mensaje.value.trim()
-  const mailto = `mailto:julietavico06@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(body)}`
-  window.location.href = mailto
+  if (highlightTimeout) {
+    window.clearTimeout(highlightTimeout)
+  }
+
+  highlightTimeout = window.setTimeout(() => {
+    activeProject.value = null
+  }, 1800)
 }
+
+onBeforeUnmount(() => {
+  if (highlightTimeout) {
+    window.clearTimeout(highlightTimeout)
+  }
+})
 </script>
 
 <template>
@@ -60,14 +72,22 @@ const enviarMensaje = () => {
           <RouterLink
             v-if="boton.ruta"
             :to="boton.ruta"
-            :class="['postit', boton.clase]"
+            :class="[
+              'postit',
+              boton.clase,
+              { 'postit-highlight': boton.id === activeProject && activeProject !== null },
+            ]"
           >
             {{ boton.texto }}
           </RouterLink>
           <button
             v-else
             type="button"
-            :class="['postit', boton.clase]"
+            :class="[
+              'postit',
+              boton.clase,
+              { 'postit-highlight': boton.id === activeProject && activeProject !== null },
+            ]"
           >
             {{ boton.texto }}
           </button>
@@ -75,35 +95,113 @@ const enviarMensaje = () => {
       </nav>
     </section>
 
-    <section class="contacto" aria-label="Formulario de contacto">
-      <div class="contacto-wrap">
-        <h2>Contacta conmigo</h2>
+    <section class="bg-gradient-to-b from-[#1B22A6] via-[#456AFF] to-[#9EB3FF] px-4 py-10 sm:py-14" aria-label="Selección de trabajos">
+      <div class="mx-auto w-full max-w-6xl">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#DEEDFF]">
+              Portafolio
+            </p>
+            <h2 class="mt-2 text-3xl font-semibold text-white sm:text-4xl">
+              Selección de trabajos
+            </h2>
+          </div>
+          <RouterLink
+            to="/proyectos"
+            class="inline-flex items-center justify-center rounded-full bg-[#FFFCCE] px-4 py-2 text-sm font-semibold text-[#1B22A6] shadow-sm transition hover:bg-[#FFBFEC]"
+          >
+            Ver todos
+          </RouterLink>
+        </div>
 
-        <form class="contacto-form" @submit.prevent="enviarMensaje">
-          <div class="campo">
-            <label for="nomen">Nombre</label>
-            <input id="nomen" v-model="nombre" type="text" required>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article
+            v-for="project in featured"
+            :key="project.id"
+            class="group flex h-full flex-col gap-3 rounded-2xl border border-white/50 bg-white/90 p-5 text-left shadow-lg transition hover:-translate-y-1 hover:border-white hover:bg-white"
+          >
+            <div class="flex flex-wrap gap-2">
+              <span
+                v-for="tag in project.tags"
+                :key="tag"
+                class="rounded-full bg-[#FFBFEC] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-[#1B22A6]"
+              >
+                {{ tag }}
+              </span>
+            </div>
+            <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#456AFF]">
+              Proyecto {{ project.id }}
+            </p>
+            <h3 class="text-lg font-semibold text-slate-900 group-hover:text-slate-950">
+              {{ project.title }}
+            </h3>
+            <p class="text-sm text-slate-600">
+              {{ project.summary }}
+            </p>
+            <Button
+              type="button"
+              class="mt-auto w-fit rounded-full bg-[#FFFCCE] text-sm font-semibold text-[#1B22A6] shadow-sm transition hover:bg-[#FFBFEC]"
+              @click="llevarArriba(project.id)"
+            >
+              Ver proyecto
+            </Button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gradient-to-b from-[#9EB3FF] via-[#DEEDFF] to-[#FFBFEC] px-4 py-10 sm:py-14" aria-label="Formulario de contacto">
+      <div class="mx-auto w-full max-w-3xl">
+        <h2 class="text-center text-2xl font-semibold text-[#1B22A6] sm:text-3xl">
+          Contacta conmigo
+        </h2>
+
+        <form
+          class="mt-6 grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8"
+          @submit.prevent="enviar"
+        >
+          <div class="grid gap-2">
+            <label for="nomen" class="text-sm font-semibold text-slate-800">Nombre</label>
+            <input
+              id="nomen"
+              v-model="nombre"
+              type="text"
+              required
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#456AFF]"
+            >
           </div>
 
-          <div class="campo">
-            <label for="cognomen">Apellidos</label>
-            <input id="cognomen" v-model="apellidos" type="text" required>
+          <div class="grid gap-2">
+            <label for="cognomen" class="text-sm font-semibold text-slate-800">Apellidos</label>
+            <input
+              id="cognomen"
+              v-model="apellidos"
+              type="text"
+              required
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#456AFF]"
+            >
           </div>
 
-          <div class="campo">
-            <label for="mensaje" class="mensaje-label">
+          <div class="grid gap-2">
+            <label for="mensaje" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800">
               Mensaje
-              <Mail class="mensaje-icon" />
+              <Mail class="h-4 w-4" />
             </label>
             <textarea
               id="mensaje"
               v-model="mensaje"
               rows="6"
               required
+              class="min-h-[8rem] w-full resize-y rounded-xl border border-slate-300 px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#456AFF]"
             />
           </div>
 
-          <button type="submit" class="submit-button">Enviar solicitud</button>
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-[#FFFCCE] py-2.5 text-base font-semibold text-[#1B22A6] transition hover:bg-[#FFBFEC]"
+          >
+            Enviar solicitud
+          </button>
         </form>
       </div>
     </section>
@@ -111,10 +209,8 @@ const enviarMensaje = () => {
 </template>
 
 <style scoped>
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@700;800&display=swap");
-
 .home-page {
-  background: #0a7e61;
+  background: #1b22a6;
 }
 
 .landing {
@@ -124,20 +220,20 @@ const enviarMensaje = () => {
   background:
     linear-gradient(
       to bottom,
-      #bc64a8 0%,
-      #bc64a8 54%,
-      #86c8ca 54%,
-      #86c8ca 61%,
-      #7dc3c8 61%,
-      #7dc3c8 68%,
-      #63bcb9 68%,
-      #63bcb9 75%,
-      #27a687 75%,
-      #27a687 82%,
-      #0f976f 82%,
-      #0f976f 89%,
-      #0a7e61 89%,
-      #0a7e61 100%
+      #deedff 0%,
+      #deedff 54%,
+      #c9d7ff 54%,
+      #c9d7ff 61%,
+      #9eb3ff 61%,
+      #9eb3ff 68%,
+      #6f8dff 68%,
+      #6f8dff 75%,
+      #456aff 75%,
+      #456aff 82%,
+      #2d3dd6 82%,
+      #2d3dd6 89%,
+      #1b22a6 89%,
+      #1b22a6 100%
     );
   overflow: hidden;
 }
@@ -150,7 +246,7 @@ const enviarMensaje = () => {
   top: 54%;
   height: 7%;
   z-index: 2;
-  background: #86c8ca;
+  background: #c9d7ff;
 }
 
 .landing::after {
@@ -161,7 +257,7 @@ const enviarMensaje = () => {
   width: clamp(14rem, 36vw, 28rem);
   height: clamp(4rem, 10vw, 6.8rem);
   z-index: 3;
-  background: #86c8ca;
+  background: #c9d7ff;
   border-top-left-radius: 1.2rem;
   border-top-right-radius: 1.2rem;
   border-bottom-right-radius: 0;
@@ -170,7 +266,7 @@ const enviarMensaje = () => {
 }
 
 .portfolio-header {
-  margin-top: clamp(4.1rem, 10vw, 7.8rem);
+  margin-top: clamp(2.8rem, 8vw, 6.2rem);
   position: relative;
   z-index: 4;
   width: 100%;
@@ -185,9 +281,9 @@ const enviarMensaje = () => {
   margin-bottom: clamp(0.7rem, 1.4vw, 1.1rem);
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: #00000026;
-  color: #f4f7f5;
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: #ffbfec66;
+  color: #1b22a6;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
   font-size: clamp(0.88rem, 1.3vw, 1.08rem);
   font-weight: 600;
   text-decoration: none;
@@ -203,18 +299,18 @@ const enviarMensaje = () => {
   display: inline-flex;
   align-items: stretch;
   gap: clamp(0.8rem, 2vw, 1.6rem);
-  color: #f7e55b;
+  color: #fffcce;
 }
 
 .hero-name {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: "Outfit", sans-serif;
+  font-family: "Sora", "Segoe UI", sans-serif;
   font-size: clamp(3.2rem, 9vw, 6.2rem);
   line-height: 0.9;
   gap: clamp(0.2rem, 0.8vw, 0.6rem);
-  color: #f4f7f5;
+  color: #1b22a6;
   text-align: center;
 }
 
@@ -229,8 +325,10 @@ const enviarMensaje = () => {
   align-items: center;
   font-size: clamp(7.4rem, 14vw, 11.5rem);
   line-height: 0.9;
-  font-family: "Times New Roman", serif;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-weight: 600;
   font-weight: 700;
+  color: #fffcce;
 }
 
 .landing-postits {
@@ -245,12 +343,12 @@ const enviarMensaje = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #b7aa4f;
+  border: 1px solid #456aff;
   border-radius: 0.15rem;
   padding: 0.62rem 1.15rem;
-  background: #efe97a;
-  color: #171717;
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: #fffcce;
+  color: #1b22a6;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
   font-size: clamp(1.02rem, 1.45vw, 1.4rem);
   font-weight: 600;
   line-height: 1;
@@ -268,8 +366,18 @@ const enviarMensaje = () => {
   box-shadow: none;
 }
 
+.postit-highlight {
+  z-index: 6;
+  transform: translate(-50%, -104%) scale(1.02);
+  box-shadow:
+    0 0 0 0.35rem rgba(255, 252, 206, 0.7),
+    0 0.8rem 1.6rem rgba(27, 34, 166, 0.35),
+    0 0 1.6rem rgba(255, 191, 236, 0.75);
+  animation: postit-pulse 1.2s ease-in-out infinite;
+}
+
 .postit:focus-visible {
-  outline: 2px solid #111827;
+  outline: 2px solid #456aff;
   outline-offset: 2px;
   border-radius: 0.15rem;
 }
@@ -302,95 +410,6 @@ const enviarMensaje = () => {
 .postit-6 {
   left: 75%;
   top: 89%;
-}
-
-.contacto {
-  padding: clamp(2rem, 6vw, 4rem) 1rem;
-  background: #0a7e61;
-}
-
-.contacto-wrap {
-  width: min(100%, 760px);
-  margin: 0 auto;
-}
-
-.contacto h2 {
-  margin: 0;
-  text-align: center;
-  font-size: clamp(1.8rem, 3.5vw, 2.2rem);
-  color: #f4f7f5;
-}
-
-.contacto-form {
-  margin-top: clamp(1.2rem, 2.5vw, 1.6rem);
-  display: grid;
-  gap: 1rem;
-  padding: clamp(1.25rem, 2.6vw, 2rem);
-  border: 1px solid #e5e7eb;
-  border-radius: 1rem;
-  background: #ffffff;
-  box-shadow: 0 10px 26px #00000014;
-}
-
-.campo {
-  display: grid;
-  gap: 0.45rem;
-}
-
-.campo label {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: #1f2937;
-}
-
-.mensaje-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.mensaje-icon {
-  width: 1rem;
-  height: 1rem;
-}
-
-.campo input,
-.campo textarea {
-  width: 100%;
-  min-height: 2.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.65rem;
-  background: #ffffff;
-  padding: 0.6rem 0.75rem;
-  color: #111827;
-}
-
-.campo textarea {
-  min-height: 8rem;
-  resize: vertical;
-}
-
-.campo input:focus-visible,
-.campo textarea:focus-visible {
-  outline: 2px solid #6a5acd;
-  outline-offset: 1px;
-}
-
-.submit-button {
-  width: 100%;
-  min-height: 2.9rem;
-  border: 0;
-  border-radius: 0.7rem;
-  background: #f6e84d;
-  color: #111827;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.submit-button:hover {
-  background: #e9da3f;
 }
 
 @media (max-width: 900px) {
@@ -451,7 +470,7 @@ const enviarMensaje = () => {
   }
 
   .portfolio-header {
-    margin-top: 2.8rem;
+    margin-top: 2.2rem;
   }
 
   .hero-instagram {
@@ -508,6 +527,22 @@ const enviarMensaje = () => {
   .postit-6 {
     left: 74%;
     top: 89%;
+  }
+}
+
+@keyframes postit-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0.35rem rgba(255, 252, 206, 0.65),
+      0 0.7rem 1.4rem rgba(27, 34, 166, 0.3),
+      0 0 1.2rem rgba(255, 191, 236, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 0.55rem rgba(255, 252, 206, 0.85),
+      0 1rem 1.8rem rgba(27, 34, 166, 0.45),
+      0 0 2rem rgba(255, 191, 236, 0.85);
   }
 }
 </style>

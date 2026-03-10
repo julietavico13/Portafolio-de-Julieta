@@ -12,39 +12,11 @@ const showHomeShortcut = computed(() => route.path !== "/")
     <RouterLink
       v-if="showHomeShortcut"
       to="/"
-      class="home-shortcut"
+      class="fixed right-3 top-3 z-50 grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-lg transition hover:bg-slate-50"
       aria-label="Volver a la página principal"
     >
-      <House />
+      <House class="h-5 w-5" />
     </RouterLink>
     <RouterView />
   </main>
 </template>
-
-<style scoped>
-.home-shortcut {
-  position: fixed;
-  top: clamp(0.7rem, 2vw, 1.1rem);
-  right: clamp(0.7rem, 2vw, 1.1rem);
-  z-index: 50;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 999px;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
-  color: #111827;
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-  box-shadow: 0 8px 24px #0000001a;
-}
-
-.home-shortcut:hover {
-  background: #f9fafb;
-}
-
-.home-shortcut :deep(svg) {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-</style>

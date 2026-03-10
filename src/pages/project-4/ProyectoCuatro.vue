@@ -28,21 +28,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="batman-page">
-    <header class="hero">
-      <div class="hero-copy">
-        <h1>Fotografía</h1>
-        <p>trabajo inspirado en Martin Parr</p>
+  <main class="min-h-svh bg-linear-to-br from-[#DEEDFF] via-[#1B22A6] to-[#456AFF] text-slate-900">
+    <header class="grid place-items-center bg-transparent px-4 pb-4 pt-8 sm:pt-12">
+      <div class="text-center">
+        <h1 class="text-4xl font-semibold sm:text-6xl">Fotografía</h1>
+        <p class="mt-2 text-base sm:text-lg">trabajo inspirado en Martin Parr</p>
       </div>
     </header>
 
-    <section class="vehicles">
-      <div class="vehicle-grid">
+    <section class="mx-auto w-full max-w-300 px-4 pb-16 pt-8 sm:pt-10">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Dialog v-for="foto in fotos" :key="foto.src">
           <DialogTrigger as-child>
             <button
               type="button"
-              class="vehicle-card vehicle-card-trigger"
+              class="group w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/60 bg-white/90 text-left shadow-[0_20px_60px_-35px_rgba(15,23,42,0.55)] backdrop-blur-sm"
               aria-label="Ampliar fotografía"
             >
               <img :src="foto.src" :alt="foto.alt">
@@ -50,21 +50,30 @@ onMounted(() => {
           </DialogTrigger>
 
           <DialogPortal>
-            <DialogOverlay class="lightbox-overlay" />
-            <DialogContent class="lightbox-content">
+            <DialogOverlay
+              class="fixed inset-0 z-70 bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in"
+            />
+            <DialogContent
+              class="fixed left-1/2 top-1/2 z-80 w-[min(94vw,1020px)] max-h-[92svh] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-slate-200 bg-white p-3 shadow-2xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95"
+            >
               <img
                 :src="foto.src"
                 :alt="foto.alt"
-                class="lightbox-image"
+                class="block w-full max-h-[calc(92svh-2rem)] rounded-lg object-contain"
               >
-              <DialogClose class="lightbox-close" aria-label="Cerrar imagen">✕</DialogClose>
+              <DialogClose
+                class="absolute right-2 top-2 h-8 w-8 rounded-full border border-slate-200 bg-white text-slate-900"
+                aria-label="Cerrar imagen"
+              >
+                ✕
+              </DialogClose>
             </DialogContent>
           </DialogPortal>
         </Dialog>
       </div>
 
-      <article class="project-note">
-        <p>
+      <article class="mt-10 rounded-2xl border border-white/70 bg-[#DEEDFF] p-5 text-base leading-relaxed text-slate-800 shadow-xl sm:p-6">
+        <p class="m-0">
           Para la asignatura de imagen digital nos pidieron hacer una serie de fotos al estilo del
           famoso fotógrafo británico Martin Parr, conocido por su punto de vista satírico. Es así
           como mis compañeros Pablo Armario, Julia García, Julia Mena, Inés Pérez y yo nos pusimos
@@ -74,162 +83,3 @@ onMounted(() => {
     </section>
   </main>
 </template>
-
-<style scoped>
-.batman-page {
-  min-height: 100svh;
-  color: #111827;
-  background: #0f976f;
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
-}
-
-.hero {
-  min-height: auto;
-  display: grid;
-  place-items: center;
-  padding: clamp(2rem, 5vw, 3.5rem) 1rem 1rem;
-  background: #0f976f;
-}
-
-.hero h1 {
-  margin: 0;
-  font-size: clamp(3rem, 10vw, 6rem);
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.hero-copy {
-  text-align: center;
-}
-
-.hero p {
-  margin: 0.35rem 0 0;
-  font-size: clamp(1rem, 2.5vw, 1.45rem);
-  color: #111827;
-}
-
-.vehicles {
-  width: min(1200px, 94vw);
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4rem);
-}
-
-.vehicle-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.project-note {
-  margin-top: clamp(3rem, 8vw, 5rem);
-  padding: clamp(1rem, 2.5vw, 1.4rem);
-  border: 1px solid #d1d5db;
-  border-radius: 1rem;
-  background: #c7e9df;
-  box-shadow: 0 10px 26px #0000001a;
-  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
-  line-height: 1.6;
-}
-
-.project-note p {
-  margin: 0;
-}
-
-.vehicle-card {
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 10px 26px #0000001a;
-}
-
-.vehicle-card-trigger {
-  width: 100%;
-  text-align: left;
-  cursor: zoom-in;
-}
-
-.vehicle-card img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.lightbox-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  background: #00000099;
-}
-
-.lightbox-overlay[data-state="open"] {
-  animation: overlay-in 220ms ease;
-}
-
-.lightbox-content {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  z-index: 80;
-  width: min(94vw, 1020px);
-  max-height: 92svh;
-  transform: translate(-50%, -50%);
-  border-radius: 0.85rem;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
-  padding: 0.8rem;
-  box-shadow: 0 28px 65px #0000004d;
-  outline: none;
-  will-change: transform, opacity;
-}
-
-.lightbox-content[data-state="open"] {
-  animation: lightbox-in 220ms ease-out both;
-}
-
-.lightbox-image {
-  display: block;
-  width: 100%;
-  max-height: calc(92svh - 2rem);
-  object-fit: contain;
-  border-radius: 0.5rem;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 0.45rem;
-  right: 0.45rem;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid #d1d5db;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #111827;
-  cursor: pointer;
-}
-
-@keyframes overlay-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes lightbox-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-@media (min-width: 900px) {
-  .vehicle-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-</style>
